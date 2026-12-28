@@ -108,8 +108,6 @@ When a pull request is squash merged, its title becomes the commit message, so t
 
 ## Basic Usage
 
-> [stackblitz example](https://stackblitz.com/edit/stackblitz-starters-eonlzk?file=src%2Fmain.ts)
-
 ```typescript
 import { Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
@@ -210,8 +208,6 @@ ngx-date-fns v13 removed the per-pipe modules, such as `FormatPipeModule`. Repla
 
 Instead of passing the locale to each pipe via `options` you can set it globally in one single step by overriding the default `DateFnsConfiguration` implementation:
 
-> [stackblitz example](https://stackblitz.com/edit/stackblitz-starters-za1fa7?file=src%2Fmain.ts)
-
 ```typescript
 // app.config.ts
 import { ApplicationConfig } from '@angular/core';
@@ -238,11 +234,16 @@ import { appConfig } from './app.config';
   selector: 'app-root',
   imports: [DateFnsModule],
   template: `
-    (...)
+    <p>{{ dateOne | dfnsFormat: 'EEE LLLL d yyyy' }}</p>
+    <p>
+      {{ dateOne | dfnsFormat: 'EEE LLLL d yyyy' : options }} - (Explicit 'es'
+      locale)
+    </p>
   `
 })
 export class App {
-  // (...)
+  dateOne = new Date(2016, 0, 1);
+  options = { locale: es };
 }
 
 bootstrapApplication(App, appConfig).catch(err => console.error(err));
@@ -253,8 +254,6 @@ bootstrapApplication(App, appConfig).catch(err => console.error(err));
 ### Changing locale at runtime
 
 It is also possible to change the default locale at runtime:
-
-> [stackblitz example](https://stackblitz.com/edit/stackblitz-starters-6rbpwc?file=src%2Fmain.ts)
 
 ```typescript
 import { Component } from '@angular/core';
